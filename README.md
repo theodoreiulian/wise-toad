@@ -69,7 +69,7 @@ vercel --prod      # deploy
 vercel env add GEMINI_API_KEY production
 ```
 
-No `package.json` or build step — `api/chat.js` uses only the Node 18+ global `fetch`, and `index.html` is served as a static file.
+No external dependencies or build step — `api/chat.js` uses only the Node 18+ global `fetch`, `index.html` is served as a static file, and `package.json` only defines `start`/`dev` scripts for `local-server.js`.
 
 ### Netlify
 
@@ -98,7 +98,7 @@ The client only depends on a `POST /api/chat` endpoint that accepts `{ contents 
 - Sun/moon positions from a compact SunCalc port; location from the host's IP geolocation (or geojs.io), never a permission prompt
 - Hybrid canvas + DOM chat — pixel-art bubble backgrounds with real selectable text
 - Mobile portrait mode uses a separate toad canvas + DOM chat column
-- Model: **Gemini 3 Flash** (`gemini-3-flash-preview`) with Google Search grounding
+- Model: **Gemini 3 Flash** (`gemini-3-flash-preview`), falling back to `gemini-3.6-flash` then `gemini-3.8-flash` on 503/overloaded responses, with Google Search grounding (and an automatic ungrounded retry if Search quota returns 429)
 
 ## Free tier
 
